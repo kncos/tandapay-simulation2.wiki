@@ -1,8 +1,12 @@
 ## Basic Simulation Runs
 
+**NOTE:** See [Simulation Runs](https://github.com/KevinCPP/tandapay-simulation2/wiki/Simulation-Runs) as well. It may be easier to read.
+
 These can help you get a quick, rough idea of the simulation's output for a single set of variables. Simply click "Run Simulation" and the simulation will be executed using the values you specified in the "Settings" menu. You can alter the "Sample Size" variable to alter the number of runs, this getting a more representative percentage of wins/losses/draws. Results are stored in "History"
 
 ## Statistics Runs
+
+**NOTE:** See [Statistics](https://github.com/KevinCPP/tandapay-simulation2/wiki/Statistics) as well. It may be easier to read.
 
 Statistics can help you get a deeper understanding of how the simulation behaves with a specific set of variables. It calculates some additional things such as mean, standard deviation, confidence intervals, and hypothesis tests.
 
@@ -15,6 +19,8 @@ Statistics runs the simulation for n="Trial Sample Size" * k="Trial Count" for a
 Results of statistics are also stored in history
 
 ## Searching Runs
+
+**NOTE:** See [Searching](https://github.com/KevinCPP/tandapay-simulation2/wiki/Searching) as well. It may be easier to read.
 
 Searching is a method for studying the relationships between initial variables and simulation outcomes. It does this by generating Regression models after doing multiple simulation runs with different values for the variable you're trying to study, which models the relationship between simulation outcomes and the value of the variable you are studying.
 
