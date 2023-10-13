@@ -14,8 +14,11 @@ For more information, see: [Defectors in Detail](https://github.com/KevinCPP/tan
 
 ## Relationship between "Wins" and "Percent Honest Defectors"
 
-With the previous explanation of the distinction between "percent honest defectors" and actual "defectors", let's perform a search through the domain of "percent honest defectors". The outcome of this search can be seen below:
+With the previous explanation of the distinction between "percent honest defectors" and actual "defectors", let's perform a search through the domain of "percent honest defectors". 
 
+If you want to follow along, follow the installation instructions for TandaPay Simulation, and run `python3 main.py`. The GUI should appear. Click "Run Searching". Then, in the "Searching Menu", change "Attribute to search" to "perc_honest_defector". Then, click "Search". You should get a similar result to what is seen below.
+
+The outcome of this search is as follows:
 ```
 | Value          | Wins Percent   | Draws Percent  | Losses Percent |
 | 0.1            | 0.0            | 2.0            | 98.0           |
@@ -64,3 +67,88 @@ Modeling the data with a regression model, we can see that there is a sharp S cu
 
 ## Deriving actual defectors from "percent honest defectors"
 
+So, if we want a quick and dirty approach to figuring out how many actual defectors this is, we need to perform a quick simulation run with the solution we found from searching before. The solution was `0.24282862`, a.k.a `24.282862%` percent honest defectors. We run the simulation for 1000 trials with this value for percent honest defectors, and we can see that "Avg Defectors = 17.9450` overall. **Therefore, if approximately 17.95% of users defect, there is a 50% chance of group collapse.**
+
+If you are following along, navigate to the Settings menu and enter the solution you got from searching as a percentage in "EV4: Percent Honest Defectors". In my case, I entered in `24.282862`. You can reuse this value, or put the one that your searching run yielded. The reason they may be slightly different is due to the nature of probability and variance, which this simulation relies on. It should be a similar value though. In the "Sample Size" field, enter `1000`. Now, click "OK" and navigate back to the main menu, and click "Run Simulation"
+
+In the results pane, you should see something similar to this:
+```
+        Results Summary:
+        	wins   = 585, 58.5000%
+        	draws  = 306, 30.6000%
+        	losses = 109, 10.9000%
+        
+        Wins Breakdown:
+        	Case A: 585
+        	Description: WIN: valid_remaining below 50% of total_member_cnt
+        
+        	Case B: 0
+        	Description: WIN: final period completed with valid_remaining below 55% of total_member_cnt
+        
+        	Win Defectors Avg = 18.4256
+        	Win Skipped Avg   = 28.8991
+        	Win Invalid Avg   = 39.6222
+        	Win Quit Avg      = 3.5573
+
+        Draws Breakdown:
+        	Case A: 306
+        	Description: DRAW: 3 periods in a row where nobody quits or leaves, and valid_remaining below 60% of total_member_cnt
+        
+        	Case B: 0
+        	Description: DRAW: final period completed with valid_remaining below 65% of total_member_cnt
+        
+        	Draw Defectors Avg = 17.5654
+        	Draw Skipped Avg   = 25.3725
+        	Draw Invalid Avg   = 32.2484
+        	Draw Quit Avg      = 2.6895
+        
+        Losses Breakdown:
+        	Case A: 109
+        	Description: LOSS: 3 periods in a row where nobody quits or leaves, and valid_remaining above 60% of total_member_cnt
+        
+        	Case B: 0
+        	Description: LOSS: final period reached with valid_remaining above 65% of total_member_cnt
+
+        	Loss Defectors Avg = 16.4312
+        	Loss Skipped Avg   = 20.1101
+        	Loss Invalid Avg   = 23.1743
+        	Loss Quit Avg      = 1.5505
+       
+        Overall Averages:
+        	Avg Defectors = 17.9450
+        	Avg Skipped   = 26.8620
+        	Avg Invalid   = 35.5730
+        	Avg Quit      = 3.0730
+
+        Minimums:
+        	Min Defectors = 12
+        	Info: LOSS: 3 periods in a row where nobody quits or leaves, and valid_remaining above 60% of total_member_cnt
+        
+        	Min Skipped   = 14
+        	Info: LOSS: 3 periods in a row where nobody quits or leaves, and valid_remaining above 60% of total_member_cnt
+        
+        	Min Invalid   = 11
+        	Info: LOSS: 3 periods in a row where nobody quits or leaves, and valid_remaining above 60% of total_member_cnt
+        
+        	Min Quit      = 0
+        	Info: LOSS: 3 periods in a row where nobody quits or leaves, and valid_remaining above 60% of total_member_cnt
+        
+        Maximums:
+        	Max Defectors = 24
+        	Info: WIN: valid_remaining below 50% of total_member_cnt
+        
+        	Max Skipped   = 40
+        	Info: WIN: valid_remaining below 50% of total_member_cnt
+        
+        	Max Invalid   = 59
+        	Info: WIN: valid_remaining below 50% of total_member_cnt
+        
+        	Max Quit      = 9
+        	Info: WIN: valid_remaining below 50% of total_member_cnt
+```
+
+We're interested in the overall average number of defectors across this 1000 simulation runs. So, we navigate down to the "Overall Averages" section, and there you will see your result.
+
+## Conclusion
+
+You can experiment with the different variables of the simulation and try to find out how the different variables impact the outcomes, or find the number of defectors necessary for different probabilities of group collapse. If you have followed along so far, you should have recreated the results shown above. Check out the other sections of this wiki to familiarize yourself with the simulation, and see our links section for further reading.
