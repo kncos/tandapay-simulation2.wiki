@@ -16,7 +16,9 @@ For more information, see: [Defectors in Detail](https://github.com/KevinCPP/tan
 
 With the previous explanation of the distinction between "percent honest defectors" and actual "defectors", let's perform a search through the domain of "percent honest defectors". 
 
-If you want to follow along, follow the installation instructions for TandaPay Simulation, and run `python3 main.py`. The GUI should appear. Click "Run Searching". Then, in the "Searching Menu", change "Attribute to search" to "perc_honest_defector". Then, click "Search". You should get a similar result to what is seen below. Read more at [Statistics](https://github.com/KevinCPP/tandapay-simulation2/wiki/Statistics)
+If you want to follow along, follow the installation instructions for TandaPay Simulation, and run `python3 main.py`. The GUI should appear. Click "Run Searching". Then, in the "Searching Menu", change "Attribute to search" to "perc_honest_defector". Then, click "Search". You should get a similar result to what is seen below. 
+
+Read more at: [Statistics](https://github.com/KevinCPP/tandapay-simulation2/wiki/Statistics)
 
 The outcome of this search is as follows:
 ```
@@ -69,7 +71,9 @@ Modeling the data with a regression model, we can see that there is a sharp S cu
 
 So, if we want a quick and dirty approach to figuring out how many actual defectors this is, we need to perform a quick simulation run with the solution we found from searching before. The solution was `0.24282862`, a.k.a `24.282862%` percent honest defectors. We run the simulation for 1000 trials with this value for percent honest defectors, and we can see that "Avg Defectors = 17.9450` overall. **Therefore, if approximately 17.95% of users defect, there is a 50% chance of group collapse.**
 
-If you are following along, navigate to the Settings menu and enter the solution you got from searching as a percentage in "EV4: Percent Honest Defectors". In my case, I entered in `24.282862`. You can reuse this value, or put the one that your searching run yielded. The reason they may be slightly different is due to the nature of probability and variance, which this simulation relies on. It should be a similar value though. In the "Sample Size" field, enter `1000`. Now, click "OK" and navigate back to the main menu, and click "Run Simulation" Read more at [Simulation Runs](https://github.com/KevinCPP/tandapay-simulation2/wiki/Simulation-Runs)
+If you are following along, navigate to the Settings menu and enter the solution you got from searching as a percentage in "EV4: Percent Honest Defectors". In my case, I entered in `24.282862`. You can reuse this value, or put the one that your searching run yielded. The reason they may be slightly different is due to the nature of probability and variance, which this simulation relies on. It should be a similar value though. In the "Sample Size" field, enter `1000`. Now, click "OK" and navigate back to the main menu, and click "Run Simulation" 
+
+Read more at: [Simulation Runs](https://github.com/KevinCPP/tandapay-simulation2/wiki/Simulation-Runs)
 
 In the results pane, you should see something similar to this:
 ```
