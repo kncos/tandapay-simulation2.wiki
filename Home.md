@@ -1,3 +1,8 @@
-This wiki will go over the installation instructions as well as the goals of the TandaPay simulation. First check out the Requirements section to see what you need to get started. Then navigate to the Installation section to see how to install the simulation on your system. Finally, navigate to the "Statistics", "Searching", or other tabs to see how to use different simulation features.
+This wiki will go over the installation/usage instructions for the TandaPay simulation. **To see our results and instructions for replicating them, see the "Simulation Outcomes" section.**
 
-**To see our results and instructions for replicating them, see the "Simulation Outcomes" section.**
+Guide:
+1. [Installation](https://github.com/KevinCPP/tandapay-simulation2/wiki/Installation)
+2. [Introduction](https://github.com/KevinCPP/tandapay-simulation2/wiki/Introduction)
+3. [Simulation Outcomes](https://github.com/KevinCPP/tandapay-simulation2/wiki/Simulation-Outcomes)
+
+Be sure to check out the rest of the wiki once you've read the pages listed above! This resource is supposed to assist you in familiarizing yourself with the TandaPay Simulation. 
