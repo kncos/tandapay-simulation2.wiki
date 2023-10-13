@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 The chief goal of this simulation is to evaluate the relationship between the amount of defectors and the probability of group collapse. So what is group collapse? The tandapay protocol can be thought of through the lens of a decentralized insurance protocol. Imagine an insurance protocol with `N` users, who all pay in `k` dollars each month. If no claim happens, they get their refunds back. However, if a claim does happen, they can decide whether to pay their premium like normal, or not pay (a.k.a, "Defect"). 
 
@@ -6,13 +6,13 @@ If `N=100` and `k=100`, then we have a pool of `$10,000` each month. When a clai
 
 In essence, this creates an effect known as, "death spiraling," which amplifies the voices of the minority group of defectors, by creating cascading waves of defectors. As the size of this minority group (defectors) increases, so does the cost of covering the premium for the remaining members, which makes them more likely to defect themselves.
 
-# Defectors Demystified
+## Defectors Demystified
 
 When viewing the simulation's settings menu, users will see an option titled, "percent honest defectors." This option is **NOT** the percentage of users who will actually defect. The amount of users who actually defect relies on several other variables such as "percent independent".
 
 For more information, see: [Defectors in Detail](https://github.com/KevinCPP/tandapay-simulation2/wiki/Defectors-in-Detail)
 
-# Relationship between "Wins" and "Percent Honest Defectors"
+## Relationship between "Wins" and "Percent Honest Defectors"
 
 With the previous explanation of the distinction between "percent honest defectors" and actual "defectors", let's perform a search through the domain of "percent honest defectors". The outcome of this search can be seen below:
 
@@ -62,5 +62,5 @@ y = -8230.088274920787x^3
 
 Modeling the data with a regression model, we can see that there is a sharp S curve in the data, and the point where the probability of group collapse is closest to 50% is about 0.242828. This is right in the middle of our S-curve. So, how many actual defectors are there to create a 50% probability of group collapse?
 
-# Deriving actual defectors from "percent honest defectors"
+## Deriving actual defectors from "percent honest defectors"
 
