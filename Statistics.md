@@ -18,7 +18,7 @@ All inputs specific to statistics can be found in the settings menu. They are as
 
 **Value to test:** This is the value you want to test against in the hypothesis test.
 
-## Outputs:
+# Outputs
 
 Gives you statistics for every variable that is detailed in regular Simulation Runs. This includes the mean, standard deviation, and confidence intervals (using the alpha you selected in settings).
 
